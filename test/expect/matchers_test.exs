@@ -117,6 +117,26 @@ defmodule Expect.MatchersTest do
                  fn -> expect("wat", to: be_in_range(1..2)) end
   end
 
+  describe "start_with matcher" do
+    test "verifies that the given string has the expected prefix" do
+      expect("banaaaaaaaaaaaanas", to: start_with("ban"))
+
+      expect("banaaaaaaaaaaaanas", to_not: start_with("orange"))
+
+      assert_raise AssertionError, ~s[Expected "groovy train" to start with "gravy"], fn ->
+        expect("groovy train", to: start_with("gravy"))
+      end
+    end
+
+    test "returns a useful error if the given value is not a string" do
+      assert_raise AssertionError,
+                   ~s[Expected {:error, "whoops", "oh no"} to start with "mistaken", but it is not a string],
+                   fn ->
+                     expect({:error, "whoops", "oh no"}, to: start_with("mistaken"))
+                   end
+    end
+  end
+
   describe "to_contain matcher" do
     test "verifies that the value is in the enum" do
       expect([1, 2, 3], to: contain(1))

@@ -171,6 +171,25 @@ defmodule Expect.Matchers do
     do: error_result("matcher expects only integers or floats")
 
   @doc """
+  Verifies that the given string starts with a prefix.
+
+  ```
+  iex> expect("hello world", to: start_with("hello"))
+  :ok
+  ```
+  """
+  @spec start_with(String.t()) :: t()
+  def start_with(prefix) when is_binary(prefix) do
+    %CustomMatcher{
+      name: "start with #{inspect(prefix)}",
+      fn: fn
+        string when is_binary(string) -> String.starts_with?(string, prefix) |> success_result()
+        _otherwise -> error_result("it is not a string")
+      end
+    }
+  end
+
+  @doc """
   Verifies that the provided `value` is in the given Enum
 
   Works with any Enumerable type (eg: Lists, Keyword lists, Ranges, Maps, etc).
