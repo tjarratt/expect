@@ -96,6 +96,9 @@ defmodule Expect do
   # but it's important that both the given and actual are unquoted
   # here at the same time, otherwise we lose information
   #
+  # which means we can't call a matcher's function because by then the value from
+  # expect that we are matching against would be bound to a variable
+  #
   # as far as I can tell, this is the only way we could implement such a matcher
   # but I'd love to explore other ways of doing this (so long as it preserves the API)
   defmacro expect(given, to: {:pattern_match, _where, [actual]}) do
