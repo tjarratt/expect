@@ -51,7 +51,7 @@ defmodule Expect do
   defmacro expect(given, args \\ [])
 
   defmacro expect(_given, args) when length(args) > 1 do
-    quote do
+    quote location: :keep do
       raise ProgrammerError,
         message: """
         expect/2 should only be called with one arg, but you provided #{length(unquote(args))} :: #{inspect(Keyword.keys(unquote(args)))}
@@ -65,7 +65,7 @@ defmodule Expect do
   end
 
   defmacro expect(_given, args) when args == [] do
-    quote do
+    quote location: :keep do
       raise ProgrammerError,
         message: """
           expect/2 should only be called with one arg, but you provided none.
@@ -81,7 +81,7 @@ defmodule Expect do
   @known_propositions [:to, :to_not]
 
   defmacro expect(_given, [{key, _value}]) when key not in @known_propositions do
-    quote do
+    quote location: :keep do
       raise ProgrammerError,
         message: """
         expect/2 should only be called with :to or :to_not, but you provided :#{unquote(key)}
@@ -105,7 +105,7 @@ defmodule Expect do
     given_as_string = Macro.to_string(given)
     given_no_bindings = ignoring_bindings(given)
 
-    quote generated: true do
+    quote generated: true, location: :keep do
       try do
         unquote(given_no_bindings) = unquote(actual)
       rescue
@@ -126,7 +126,7 @@ defmodule Expect do
   defmacro expect(given, to_not: {:pattern_match, _where, [actual]}) do
     given_as_string = Macro.to_string(given)
 
-    quote generated: true do
+    quote generated: true, location: :keep do
       try do
         unquote(given) = unquote(actual)
 
@@ -143,7 +143,7 @@ defmodule Expect do
   # # # positive, negative matches
 
   defmacro expect(given, to: matcher_args) do
-    quote generated: true do
+    quote generated: true, location: :keep do
       %CustomMatcher{name: matcher_name, fn: matcher} = unquote(matcher_args)
 
       result = matcher.(unquote(given))
@@ -172,7 +172,7 @@ defmodule Expect do
   end
 
   defmacro expect(given, to_not: matcher_args) do
-    quote generated: true do
+    quote generated: true, location: :keep do
       %CustomMatcher{name: matcher_name, fn: matcher} = unquote(matcher_args)
 
       result = matcher.(unquote(given))
