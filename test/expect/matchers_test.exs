@@ -191,6 +191,20 @@ defmodule Expect.MatchersTest do
         expect([1, 2, 3], to: contain(only: 1))
       end
     end
+
+    test "raises a reasonable error when the given value is not a list" do
+      assert_raise AssertionError,
+                   ~s[Expected :oh_no to contain "whoops", but it was not an Enumerable],
+                   fn ->
+                     expect(:oh_no, to: contain("whoops"))
+                   end
+
+      assert_raise AssertionError,
+                   ~s[Expected :oh_no to only contain "whoops", but it was not an Enumerable],
+                   fn ->
+                     expect(:oh_no, to: contain(only: "whoops"))
+                   end
+    end
   end
 
   describe "contain_in_any_order matcher" do

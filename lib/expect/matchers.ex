@@ -230,8 +230,12 @@ defmodule Expect.Matchers do
   def contain(only: one_value) do
     %CustomMatcher{
       name: "only contain #{inspect(one_value)}",
-      fn: fn given when is_list(given) ->
-        success_result(length(given) == 1 and one_value in given)
+      fn: fn given ->
+        if Enumerable.impl_for(given) do
+          success_result(length(given) == 1 and one_value in given)
+        else
+          error_result("it was not an Enumerable")
+        end
       end
     }
   end
@@ -239,7 +243,13 @@ defmodule Expect.Matchers do
   def contain(value) do
     %CustomMatcher{
       name: "contain #{inspect(value)}",
-      fn: fn given -> success_result(value in given) end
+      fn: fn given ->
+        if Enumerable.impl_for(given) do
+          success_result(value in given)
+        else
+          error_result("it was not an Enumerable")
+        end
+      end
     }
   end
 
