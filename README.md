@@ -83,7 +83,7 @@ Add `expect` to your list of dependencies in `mix.exs` :
 ```elixir
 def deps do
   [
-    {:expect, "~> 2.0"}
+    {:expect, "~> 3.0"}
   ]
 end
 ```
