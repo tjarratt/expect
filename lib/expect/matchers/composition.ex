@@ -32,13 +32,13 @@ defmodule Expect.Matchers.Composition do
           matchers
           |> Enum.map(& &1.fn.(given))
           |> Enum.group_by(fn
-            %Result{succeeded?: true} -> "true"
-            %Result{succeeded?: false} -> "false"
-            %ErrorResult{} -> "error"
+            %Result{succeeded?: true} -> true
+            %Result{succeeded?: false} -> false
+            %ErrorResult{} -> :error
           end)
 
-        failed = Map.get(grouped, "false", [])
-        errored = Map.get(grouped, "error", [])
+        failed = Map.get(grouped, false, [])
+        errored = Map.get(grouped, :error, [])
 
         cond do
           errored != [] ->
