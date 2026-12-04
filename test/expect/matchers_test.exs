@@ -137,6 +137,25 @@ defmodule Expect.MatchersTest do
     end
   end
 
+  describe "end_with matcher" do
+    test "verifies that the given string ends with the expected prefix" do
+      expect("bananas", to: end_with("nas"))
+      expect("bananas", to_not: end_with("nah"))
+
+      assert_raise AssertionError, ~s[Expected "hello whirled" to end with "world"], fn ->
+        expect("hello whirled", to: end_with("world"))
+      end
+    end
+
+    test "returns a useful error if the given value is not a string" do
+      assert_raise AssertionError,
+                   ~s[Expected :whoopsie to end with "doodle", but it is not a string],
+                   fn ->
+                     expect(:whoopsie, to: end_with("doodle"))
+                   end
+    end
+  end
+
   describe "to_contain matcher" do
     test "verifies that the value is in the enum" do
       expect([1, 2, 3], to: contain(1))

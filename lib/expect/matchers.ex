@@ -190,6 +190,25 @@ defmodule Expect.Matchers do
   end
 
   @doc """
+  Verifies that the given string ends with a suffix.
+
+  ```
+  iex> expect("hello world", to: end_with("world"))
+  :ok
+  ```
+  """
+  @spec end_with(String.t()) :: t()
+  def end_with(suffix) when is_binary(suffix) do
+    %CustomMatcher{
+      name: "end with #{inspect(suffix)}",
+      fn: fn
+        string when is_binary(string) -> String.ends_with?(string, suffix) |> success_result()
+        _otherwise -> error_result("it is not a string")
+      end
+    }
+  end
+
+  @doc """
   Verifies that the provided `value` is in the given Enum
 
   Works with any Enumerable type (eg: Lists, Keyword lists, Ranges, Maps, etc).
