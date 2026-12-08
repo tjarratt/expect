@@ -54,4 +54,48 @@ defmodule Expect.Matchers.Composition do
       end
     }
   end
+
+  @doc """
+  Verifies that `given` matches at least one of the provided `matchers`.
+
+  ```
+  iex> expect(1, to: satisfy_any([be_greater_than(0), be_greater_than(1_000)]))
+  :ok
+
+  iex> expect(1, to_not: satisfy_any([be_greater_than(2), be_greater_than(1_000)]))
+  :ok
+  """
+  @spec satisfy_any(list(Matchers.t())) :: Matchers.t()
+  def satisfy_any(matchers) when is_list(matchers) and matchers != [] do
+    matcher_descriptions = matchers |> Enum.map_join(", ", & &1.name)
+
+    %CustomMatcher{
+      name: "satisfy any (#{matcher_descriptions})",
+      fn: fn given ->
+        grouped =
+          matchers
+          |> Enum.map(& &1.fn.(given))
+          |> Enum.group_by(fn
+            %Result{succeeded?: true} -> true
+            %Result{succeeded?: false} -> false
+            %ErrorResult{} -> :error
+          end)
+
+        succeeded = Map.get(grouped, true, [])
+        errored = Map.get(grouped, :error, [])
+
+        cond do
+          errored != [] ->
+            error_message = errored |> Enum.map_join(" and ", & &1.error)
+            %ErrorResult{error: error_message}
+
+          succeeded != [] ->
+            %Result{succeeded?: true}
+
+          true ->
+            %Result{succeeded?: false}
+        end
+      end
+    }
+  end
 end
