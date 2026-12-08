@@ -22,7 +22,7 @@ defmodule Expect.Matchers.Composition do
   ```
   """
   @spec satisfy_all(list(Matchers.t())) :: Matchers.t()
-  def satisfy_all(matchers) do
+  def satisfy_all(matchers) when is_list(matchers) and matchers != [] do
     matcher_descriptions = matchers |> Enum.map_join(", ", & &1.name)
 
     %CustomMatcher{
