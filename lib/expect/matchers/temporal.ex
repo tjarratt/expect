@@ -12,7 +12,7 @@ defmodule Expect.Matchers.Temporal do
   # # # Date and DateTime matchers
 
   @doc """
-  Verifies that `expected` occurs on the same calendar day (day, month, year) as the provided date.
+  Verifies that `given` occurs on the same calendar day (day, month, year) as the provided date.
 
   Accepts either `Date` or `DateTime` values.
 
@@ -51,14 +51,16 @@ defmodule Expect.Matchers.Temporal do
   end
 
   @doc """
-  Verifies that the given `DateTime` or `NaiveDateTime` occurs at the expected time.
+  Verifies that `given` occurs at the provided time.
+
+  Accepts either `DateTime` or `NaiveDateTime`.
 
   ```
   iex> expect(~U[2000-12-31 23:55:59Z], to: occur_at(hour: 23))
   :ok
   ```
 
-  You can specify any of `:hour`, `:minute`, and or `:second` level precision in the opts
+  You can optionally specify any of `:hour`, `:minute`, and or `:second` level precision in the opts
 
   ```
   iex> expect(~U[2000-12-31 23:55:59Z], to: occur_at(hour: 23))
@@ -68,6 +70,9 @@ defmodule Expect.Matchers.Temporal do
   :ok
 
   iex> expect(~U[2000-12-31 23:55:59Z], to: occur_at(second: 59))
+  :ok
+
+  iex> expect(~U[2000-12-31 23:55:59Z], to: occur_at(hour: 23, minute: 55, second: 59))
   :ok
   ```
   """
@@ -103,7 +108,9 @@ defmodule Expect.Matchers.Temporal do
   @midnight ~T[00:00:00]
 
   @doc """
-  Verifies that the given `Date`, `DateTime` or `NaiveDateTime` occurs strictly after the expected Date or DateTime.
+  Verifies that `given` occurs strictly after the provided Date or DateTime.
+
+  Accepts either `Date`, `DateTime` or `NaiveDateTime`.
 
   Works the way you would expect when comparing Dates against DateTimes, which is that a Date is considered to
   be equivalent to midnight at the start of the day. Thus any DateTime at least one millisecond after midnight would

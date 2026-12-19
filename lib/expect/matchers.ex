@@ -96,7 +96,7 @@ defmodule Expect.Matchers do
         }
 
   @doc """
-  Verifies that `expected` is equal to `value`, using `==`.
+  Verifies that `given` is equal to the provided value, using `==`.
 
   If you want to verify strict equality with `===` then use `strict: true`
 
@@ -123,7 +123,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that `expected` is strictly greater than `value`, using `>`.
+  Verifies that `given` is strictly greater than the provided value, using `>`.
 
   ```
   iex> expect(1, to: be_greater_than(0))
@@ -152,7 +152,7 @@ defmodule Expect.Matchers do
     do: error_result("matcher expects only integers or floats")
 
   @doc """
-  Verifies that `expected` is strictly less than `value`, using `<`.
+  Verifies that `given` is strictly less than the provided value, using `<`.
   """
   def be_less_than(value) do
     %CustomMatcher{
@@ -170,7 +170,7 @@ defmodule Expect.Matchers do
     do: error_result("matcher expects only integers or floats")
 
   @doc """
-  Verifies that the given string starts with a prefix.
+  Verifies that `given` is a string string that starts with the provided prefix.
 
   ```
   iex> expect("hello world", to: start_with("hello"))
@@ -189,7 +189,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that the given string ends with a suffix.
+  Verifies that `given` is a string string that ends with the provided suffix.
 
   ```
   iex> expect("hello world", to: end_with("world"))
@@ -208,7 +208,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that the given string contains the provided substring.
+  Verifies that `given` is a string that contains the provided substring.
 
   ```
   iex> expect("hello world", to: contain_substring("lo"))
@@ -230,7 +230,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that the provided `value` is in the given Enum
+  Verifies that provided value is in the `given` Enum
 
   Works with any Enumerable type (eg: Lists, Keyword lists, Ranges, Maps, etc).
 
@@ -294,7 +294,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that the provided list of `values` are in the Enum, regardless of order.
+  Verifies that the provided list of values are in the `given` Enum, regardless of order.
 
   Unlike contain/1 this allows for verifying more than one element at a time.
 
@@ -326,7 +326,7 @@ defmodule Expect.Matchers do
     error_result("#{inspect(given)} is not a list")
   end
 
-  @doc "Verifies that the given integer value is in the expected range"
+  @doc "Verifies that `given` is an integer in the provided range"
   @spec be_in_range(Range.t()) :: t()
   def be_in_range(range) do
     %CustomMatcher{
@@ -342,7 +342,7 @@ defmodule Expect.Matchers do
   defp verify_in_range(_range, given),
     do: error_result("#{inspect(given)} is not an integer")
 
-  @doc "Verifies that `expected` is an empty list, map, or tuple"
+  @doc "Verifies that `given` is an empty list, map, or tuple"
   @spec be_empty() :: t()
   def be_empty() do
     %CustomMatcher{name: "be empty", fn: &empty?/1}
@@ -360,7 +360,7 @@ defmodule Expect.Matchers do
   defp empty?(_otherwise), do: error_result("it's not a list, map, or tuple.")
 
   @doc """
-  Matches `expected` against the provided regular expression using `Regex.match?`
+  Matches `given` against the provided regular expression using `Regex.match?`
 
   ```
   iex> expect("good tests are worth their weight in gold", to: match_regex(~r[^good.+gold$]))
@@ -375,7 +375,7 @@ defmodule Expect.Matchers do
     }
   end
 
-  @doc "Verifies that `expected` is a falsy value -- either `nil` or `false`"
+  @doc "Verifies that `given` is a falsy value -- e.g.: `nil` or `false`"
   @spec be_truthy() :: t()
   def be_truthy() do
     %CustomMatcher{
@@ -391,7 +391,7 @@ defmodule Expect.Matchers do
     }
   end
 
-  @doc "Verifies that `expected` is nil"
+  @doc "Verifies that `given` is nil"
   @spec be_nil() :: t()
   def be_nil() do
     %CustomMatcher{
@@ -403,7 +403,7 @@ defmodule Expect.Matchers do
     }
   end
 
-  @doc "Verifies that `expected` is either a List or String with the given length"
+  @doc "Verifies that `given` is either a List or String with the provided length"
   @spec have_length(non_neg_integer()) :: t()
   def have_length(expected_length) do
     %CustomMatcher{
@@ -435,7 +435,7 @@ defmodule Expect.Matchers do
   end
 
   @doc """
-  Verifies that `expected` is either the atom `:error` or an error tuple
+  Verifies that `given` is either the atom `:error` or an error tuple
 
   ```
   iex> expect(:error, to: be_an_error())
@@ -501,7 +501,7 @@ defmodule Expect.Matchers do
   # # # Pattern matching
 
   @doc """
-  Verifies that the given value matches against the provided pattern.
+  Verifies that `given` matches against the provided pattern using the match operator `=`.
 
   ```
   iex> expect({:ok, _msg}, to: pattern_match({:ok, "this is fine"}))

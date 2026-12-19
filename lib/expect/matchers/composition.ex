@@ -7,11 +7,11 @@ defmodule Expect.Matchers.Composition do
   alias Expect.Matchers.Result
 
   @moduledoc """
-    Provides matchers that compose matchers. See docs for `satisfy_all` for more details.
+    Provides matchers that compose matchers. See docs for `satisfy_all` or `satisfy_any` for more details.
   """
 
   @doc """
-  Verifies that `given` matches all provided `matchers`.
+  Verifies that `given` satisfies all provided matchers.
 
   ```
   iex> expect(2, to: satisfy_all([be_greater_than(0), be_greater_than(1)]))
@@ -64,7 +64,7 @@ defmodule Expect.Matchers.Composition do
   end
 
   @doc """
-  Verifies that `given` matches at least one of the provided `matchers`.
+  Verifies that `given` satisfies at least one of the provided `matchers`.
 
   ```
   iex> expect(1, to: satisfy_any([be_greater_than(0), be_greater_than(1_000)]))
