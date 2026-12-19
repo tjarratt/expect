@@ -130,6 +130,10 @@ Expect ships with quite a few built-in matchers for you to use in tests
     * occur_at(hour: minute: second:)
     * occur_after (works with Dates, DateTime, NaiveDateTime)
     * occur_before (works with Dates, DateTime, NaiveDateTime)
+* satisfy_all
+    * verifies that a list of matchers are all satisfied
+* satisfy_any
+    * verifies that at least one of a list of matchers is satisfied
 
 ## Roadmap
 
@@ -138,7 +142,6 @@ Here's a non-exhaustive list of features that are currently in our roadmap
 * additional temporal matchers (eg: a `Date` should occur before or after another)
     * occur_on_or_after
     * occur_on_or_before
-* satisfy all, satisfy any for combining matchers
 * match yaml, json, or xml
 * be element of some data structure
 * be struct of a given type
