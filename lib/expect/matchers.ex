@@ -123,6 +123,52 @@ defmodule Expect.Matchers do
   end
 
   @doc """
+  Matches `given` against the provided regular expression using `Regex.match?`
+
+  ```
+  iex> expect("good tests are worth their weight in gold", to: match_regex(~r[^good.+gold$]))
+  :ok
+  ```
+  """
+  @spec match_regex(Regex.t()) :: t()
+  def match_regex(regex) do
+    %CustomMatcher{
+      name: "match regex #{inspect(regex)}",
+      fn: fn given -> Regex.match?(regex, given) |> success_result() end
+    }
+  end
+
+  @doc "Verifies that `given` is a falsy value -- e.g.: `nil` or `false`"
+  @spec be_truthy() :: t()
+  def be_truthy() do
+    %CustomMatcher{
+      name: "be truthy",
+      fn: fn given ->
+        case given do
+          nil -> false
+          false -> false
+          _ -> true
+        end
+        |> success_result()
+      end
+    }
+  end
+
+  @doc "Verifies that `given` is nil"
+  @spec be_nil() :: t()
+  def be_nil() do
+    %CustomMatcher{
+      name: "be nil",
+      fn: fn
+        nil -> success_result(true)
+        _otherwise -> success_result(false)
+      end
+    }
+  end
+
+  # # # Numerical matchers
+
+  @doc """
   Verifies that `given` is strictly greater than the provided value, using `>`.
 
   ```
@@ -168,6 +214,8 @@ defmodule Expect.Matchers do
 
   defp verify_less_than(_lhs, _rhs),
     do: error_result("matcher expects only integers or floats")
+
+  # # # String matchers
 
   @doc """
   Verifies that `given` is a string string that starts with the provided prefix.
@@ -228,6 +276,8 @@ defmodule Expect.Matchers do
       end
     }
   end
+
+  # # # Enum Matchers
 
   @doc """
   Verifies that provided value is in the `given` Enum
@@ -359,50 +409,6 @@ defmodule Expect.Matchers do
 
   defp empty?(_otherwise), do: error_result("it's not a list, map, or tuple.")
 
-  @doc """
-  Matches `given` against the provided regular expression using `Regex.match?`
-
-  ```
-  iex> expect("good tests are worth their weight in gold", to: match_regex(~r[^good.+gold$]))
-  :ok
-  ```
-  """
-  @spec match_regex(Regex.t()) :: t()
-  def match_regex(regex) do
-    %CustomMatcher{
-      name: "match regex #{inspect(regex)}",
-      fn: fn given -> Regex.match?(regex, given) |> success_result() end
-    }
-  end
-
-  @doc "Verifies that `given` is a falsy value -- e.g.: `nil` or `false`"
-  @spec be_truthy() :: t()
-  def be_truthy() do
-    %CustomMatcher{
-      name: "be truthy",
-      fn: fn given ->
-        case given do
-          nil -> false
-          false -> false
-          _ -> true
-        end
-        |> success_result()
-      end
-    }
-  end
-
-  @doc "Verifies that `given` is nil"
-  @spec be_nil() :: t()
-  def be_nil() do
-    %CustomMatcher{
-      name: "be nil",
-      fn: fn
-        nil -> success_result(true)
-        _otherwise -> success_result(false)
-      end
-    }
-  end
-
   @doc "Verifies that `given` is either a List or String with the provided length"
   @spec have_length(non_neg_integer()) :: t()
   def have_length(expected_length) do
@@ -433,6 +439,8 @@ defmodule Expect.Matchers do
   defp verify_length(_bad_input, _expected_length) do
     error_result("it is neither a list nor a string")
   end
+
+  # # # Errors
 
   @doc """
   Verifies that `given` is either the atom `:error` or an error tuple
