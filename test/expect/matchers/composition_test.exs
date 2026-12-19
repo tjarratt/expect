@@ -49,6 +49,11 @@ defmodule Expect.Matchers.CompositionTest do
                      expect(1, to: satisfy_all([equal(1), have_length(42), be_empty()]))
                    end
     end
+
+    test "satisfy_both/2 is a convenient wrapper around satisfy_all" do
+      expect(5, to: satisfy_both(be_greater_than(0), be_greater_than(4)))
+      expect(5, to_not: satisfy_both(be_greater_than(6), be_greater_than(4)))
+    end
   end
 
   describe "composing matchers with OR" do
@@ -84,6 +89,11 @@ defmodule Expect.Matchers.CompositionTest do
                    fn ->
                      expect(1, to: satisfy_any([equal(1), have_length(42), be_empty()]))
                    end
+    end
+
+    test "satisfy_either/2 is a convenient wrapper around satisfy_any" do
+      expect(5, to: satisfy_either(be_greater_than(6), be_greater_than(4)))
+      expect(5, to_not: satisfy_either(be_greater_than(6), be_greater_than(7)))
     end
   end
 end

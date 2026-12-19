@@ -56,6 +56,14 @@ defmodule Expect.Matchers.Composition do
   end
 
   @doc """
+  Convenient shorthand for `satisfy_all([first, second])`
+  """
+  @spec satisfy_both(Matchers.t(), Matchers.t()) :: Matchers.t()
+  def satisfy_both(%CustomMatcher{} = first, %CustomMatcher{} = second) do
+    satisfy_all([first, second])
+  end
+
+  @doc """
   Verifies that `given` matches at least one of the provided `matchers`.
 
   ```
@@ -97,5 +105,13 @@ defmodule Expect.Matchers.Composition do
         end
       end
     }
+  end
+
+  @doc """
+  Convenient shorthand for `satisfy_any([first, second])`
+  """
+  @spec satisfy_either(Matchers.t(), Matchers.t()) :: Matchers.t()
+  def satisfy_either(%CustomMatcher{} = first, %CustomMatcher{} = second) do
+    satisfy_any([first, second])
   end
 end
