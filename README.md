@@ -145,8 +145,10 @@ Here's a non-exhaustive list of features that are currently in our roadmap
 * match yaml, json, or xml
 * be element of some data structure
 * be struct of a given type
-* have key present in map
-* `beCloseTo` matcher
+* `Map` matchers
+    * have a certain key
+    * have a certain value
+* `be_close_to` matcher
     * defaults to 0.1
     * precision can be specified
 
