@@ -116,9 +116,9 @@ Expect ships with quite a few built-in matchers for you to use in tests
 * contain element inside a list
 * match regular expression
 * string matching 
-    * start_with
-    * end_with
-    * contain_substring
+    * start with
+    * end with
+    * contain substring
 * be empty
 * be truthy
 * be nil
