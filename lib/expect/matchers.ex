@@ -31,21 +31,20 @@ defmodule Expect.Matchers do
   A matcher is responsible for providing `expect/2` three things
 
   1. the name for the matcher
-  2. the value that was matched against (optional)
-  3. a function to invoke with the given value to `expect()`
+  3. a function that will be called with the given value passed to `expect()`
 
-  Expect will invoke the matcher's function, and if it returns `false` or an error tuple, it will
-  construct an error message using the name and the value, and fail the test.
+  Expect will invoke the matcher's function, and if's condition is not true, it will
+  construct an error message using the name of the matcher, and fail the test.
 
-  For example, given a matcher that returns `%CustomMatcher{name: "end with", expected: "cool", fn: fn given -> String.ends_with?(given, "cool") end}`,
+  For example, given a matcher that returns `%CustomMatcher{name: "be cool", fn: fn given -> String.contains?(given, "cool") end}`,
   we could expect the following result
 
   ```
-  expect("literal fire", to: end_with("cool"))
-  # raises an error with message "Expected '"literal fire"' to end with '"cool"', but it did not"
+  expect("literal fire", to: be_cool())
+  # raises an error with message "Expected '"literal fire"' to be cool', but it did not"
   ```
 
-  Alternatively, a matcher that returns `%CustomMatcher{name: "be greater than", expected: 5, fn: fn given -> given > 5 end}`
+  Alternatively, a matcher that returns `%CustomMatcher{name: "be greater than", fn: fn given -> given > 5 end}`
   would have the following result
 
   ```
