@@ -115,6 +115,10 @@ Expect ships with quite a few built-in matchers for you to use in tests
 * strictly equal (eg: `===`)
 * contain element inside a list
 * match regular expression
+* string matching 
+    * start_with
+    * end_with
+    * contain_substring
 * be empty
 * be truthy
 * be nil
@@ -129,15 +133,11 @@ Expect ships with quite a few built-in matchers for you to use in tests
 
 ## Roadmap
 
-Here's a non-exhaustive list of features that are in our roadmap
+Here's a non-exhaustive list of features that are currently in our roadmap
 
 * additional temporal matchers (eg: a `Date` should occur before or after another)
     * occur_on_or_after
     * occur_on_or_before
-* string matching 
-    * have_prefix
-    * have suffix
-    * contain_substring
 * satisfy all, satisfy any for combining matchers
 * match yaml, json, or xml
 * be element of some data structure
@@ -145,7 +145,7 @@ Here's a non-exhaustive list of features that are in our roadmap
 * have key present in map
 * `beCloseTo` matcher
     * defaults to 0.1
-    * precision can be added
+    * precision can be specified
 
 Many of these features can be found in other libraries, such as [gomega](https://onsi.github.io/gomega/#provided-matchers), [jasmine](https://jasmine.github.io/api/edge/matchers.html), [rspec](https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/), and [cedar](https://github.com/cedarbdd/cedar/wiki/Writing-specs#matchers).
 

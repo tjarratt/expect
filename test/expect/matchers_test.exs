@@ -156,6 +156,25 @@ defmodule Expect.MatchersTest do
     end
   end
 
+  describe "contain_substring matcher" do
+    test "verifies that the given string contains another as a substring" do
+      expect("bananas", to: contain_substring("na"))
+      expect("bananas", to_not: contain_substring("bs"))
+
+      assert_raise AssertionError, ~s[Expected "bananas" to contain substring "bs"], fn ->
+        expect("bananas", to: contain_substring("bs"))
+      end
+    end
+
+    test "returns a useful error if the given value is not a string" do
+      assert_raise AssertionError,
+                   ~s[Expected :whoopsie to contain substring "oh no", but it is not a string],
+                   fn ->
+                     expect(:whoopsie, to: contain_substring("oh no"))
+                   end
+    end
+  end
+
   describe "to_contain matcher" do
     test "verifies that the value is in the enum" do
       expect([1, 2, 3], to: contain(1))

@@ -209,6 +209,28 @@ defmodule Expect.Matchers do
   end
 
   @doc """
+  Verifies that the given string contains the provided substring.
+
+  ```
+  iex> expect("hello world", to: contain_substring("lo"))
+  :ok
+  ```
+  """
+  @spec contain_substring(String.t()) :: t()
+  def contain_substring(substring) when is_binary(substring) do
+    %CustomMatcher{
+      name: "contain substring #{inspect(substring)}",
+      fn: fn
+        given when is_binary(given) ->
+          given |> String.contains?(substring) |> success_result()
+
+        _otherwise ->
+          error_result("it is not a string")
+      end
+    }
+  end
+
+  @doc """
   Verifies that the provided `value` is in the given Enum
 
   Works with any Enumerable type (eg: Lists, Keyword lists, Ranges, Maps, etc).
