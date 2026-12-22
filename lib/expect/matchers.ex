@@ -28,33 +28,33 @@ defmodule Expect.Matchers do
   @moduledoc """
   Matchers are re-usable functions that make complex assertions simple and readable.
 
-  A matcher is responsible for providing `expect/2` three things
+  A matcher is responsible for providing `expect/2` two things :
 
   1. the name for the matcher
   3. a function that will be called with the given value passed to `expect()`
 
-  Expect will invoke the matcher's function, and if's condition is not true, it will
-  construct an error message using the name of the matcher, and fail the test.
+  Expect will invoke the matcher's function -- if it's condition failed, it will
+  construct an error message using the name of the matcher, and then fail the test.
 
-  For example, given a matcher that returns `%CustomMatcher{name: "be cool", fn: fn given -> String.contains?(given, "cool") end}`,
-  we could expect the following result
+  For example, given a `be_cool/0` matcher that returns `%CustomMatcher{name: "be cool", fn: fn given -> String.contains?(given, "cool") end}`,
+  we could expect the following result :
 
   ```
   expect("literal fire", to: be_cool())
-  # raises an error with message "Expected '"literal fire"' to be cool', but it did not"
+  # raises an error with message "Expected "literal fire" to be cool."
   ```
 
-  Alternatively, a matcher that returns `%CustomMatcher{name: "be greater than", fn: fn given -> given > 5 end}`
+  Alternatively, a `be_greater_than_five/1` matcher that returns `%CustomMatcher{name: "be greater than five", fn: fn given -> given > 5 end}`
   would have the following result
 
   ```
-  expect(0, to: be_greater_than(5))
-  # raises an error with message "Expected '0' to be greater than '5'"
+  expect(0, to: be_greater_than_five)
+  # raises an error with message "Expected 0 to be greater than 5"
   ```
 
   ## Failure messages
 
-  When a matcher fails, the error message will use the name of the matcher, and the `given` value passed to `expect/2`.
+  When a matcher's condition is not true, the error message will use the name of the matcher and the `given` value passed to `expect/2` to construct a meaningful message :
 
   ```
   def start_with_a() do
@@ -68,38 +68,44 @@ defmodule Expect.Matchers do
   # passes
 
   expect("monotonic", to: start_with_a())
-  # fails with message "Expected '"monotonic"' to start with the letter 'A'"
+  # fails with message "Expected "monotonic" to start with the letter "A"
   ```
 
-  This can be as simple, or as complex as you want. For example, if your matcher receives input, you probably want
+  This can be as simple or as complex as you want. For example, if your matcher receives input, you probably want
   to interpolate it into the name of the matcher as below :
 
   ```
   def start_with(prefix) do
-    %CustomMatcher{name: "start with #{prefix}", fn: fn given -> String.starts_with?(given, "gravy") end}
+    %CustomMatcher{
+      name: "start with " <> prefix,
+      fn: fn given -> String.starts_with?(given, "gravy") end
+    }
   end
 
   expect("groovy train", to: start_with("gravy"))
   # fails with message "Expected \"groovy train\" to start with \"gravy\"
   ```
 
-  ## Custom error messages
+  ## Handling incorrect types
 
-  Sometimes, a matcher might be invoked with a given value that it is incapable of dealing with. A matcher that wants to
-  verify if a string has a certain prefix would be unable to handle input that is not a string. This can be
-  handled by returning `Matchers.ErrorResult`
+  Sometimes, a matcher might be invoked with a given value that it is incapable of dealing with. Consider for example
+  a matcher that computes the length of a given string and verifies it's short enough.
+  Being passed anything that isn't a string obviously wouldn't work, since it's the wrong type for `String.length/1`.
+
+  We can return `Matchers.ErrorResult` when a matcher receives a `given` value it cannot handle :
 
   ```
-  def end_with(suffix), do:
-    %CustomMatcher{name: "end with", fn: &verify_suffix(&1, suffix)}
+  def be_short_enough(), do:
+    %CustomMatcher{name: "be short enough", fn: &verify_sufficiently_short/1}
 
-  defp verify_suffix(given, suffix) when is_binary(given), do:
-    String.ends_with?(given, suffix)
+  defp verify_sufficiently_short(given) when is_binary(given), do:
+    String.length(given) <= 5
 
-  defp verify_suffix(given, suffix), do:
+  defp verify_sufficiently_short(given), do:
     %Matchers.ErrorResult{error: "but it was not a string"}
   ```
   """
+
   @type t :: %CustomMatcher{
           name: matcher_name :: String.t(),
           fn: (given :: any() -> %Result{} | %ErrorResult{})
@@ -498,7 +504,6 @@ defmodule Expect.Matchers do
     }
   end
 
-  @spec be_an_error(reason: term()) :: t()
   def be_an_error(reason: expected_reason) do
     %CustomMatcher{
       name: "be an error tuple with reason #{inspect(expected_reason)}",

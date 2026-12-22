@@ -72,6 +72,7 @@ defmodule Expect.Matchers.Composition do
 
   iex> expect(1, to_not: satisfy_any([be_greater_than(2), be_greater_than(1_000)]))
   :ok
+  ```
   """
   @spec satisfy_any(list(Matchers.t())) :: Matchers.t()
   def satisfy_any(matchers) when is_list(matchers) and matchers != [] do
